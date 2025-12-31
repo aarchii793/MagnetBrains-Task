@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import Button from "../atom/Button";
-import { Eye, EyeOff } from "lucide-react";
-import Lottie from "lottie-react";
-import RegisterAnimation from "../assets/Animation - 1745614324047.json";
+import { Eye, EyeOff, Layers } from "lucide-react";
 import toast from "react-hot-toast";
 
 const Register = () => {
   useEffect(() => {
-    document.title = "Create Account | TaskManager";
+    document.title = "Register | FocusFlow";
   }, []);
 
   const [showPassword, setShowPassword] = useState(false);
@@ -27,7 +24,7 @@ const Register = () => {
     }
 
     if (password !== confirmPassword) {
-      toast.error("Password and confirm password do not match");
+      toast.error("Passwords do not match");
       return;
     }
 
@@ -36,14 +33,10 @@ const Register = () => {
 
       const res = await axios.post(
         `${import.meta.env.VITE_BACKEND_URL}/auth/register`,
-        {
-          name,
-          email,
-          password,
-          confirmPassword,
-        }
+        { name, email, password, confirmPassword }
       );
-      toast.success("Welcome aboard 🚀");
+
+      toast.success("Welcome to FocusFlow 🚀");
       localStorage.setItem("todotoken", res.data.todotoken);
       window.location.replace("/dashboard");
     } catch (err) {
@@ -54,108 +47,156 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4 gap-32">
-      <div className="hidden md:flex justify-center h-min md:h-full">
-        <Lottie
-          animationData={RegisterAnimation}
-          loop
-          className="w-full h-fit"
-        />
-      </div>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-teal-50 px-4">
+      {/* Background glow */}
+      <div className="absolute w-[600px] h-[600px] bg-teal-400/20 rounded-full blur-[200px]" />
 
-      <div className="w-full max-w-md bg-white/70 rounded-xl shadow-lg p-8">
-        {/* heading */}
-        <h1 className="text-xl md:text-2xl font-semibold md:font-bold text-slate-800 text-center">
-          Create Account 🚀
-        </h1>
-        <p className="text-sm text-slate-500 text-center mt-1">
-          Register to start managing your tasks
-        </p>
+      <div className="relative w-full max-w-md rounded-2xl bg-white/80 backdrop-blur border border-slate-200 shadow-xl px-8 py-10">
+        {/* Brand */}
+        <div className="flex flex-col items-center mb-6">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-600 to-teal-500 text-white flex items-center justify-center shadow-md mb-3">
+            <Layers size={22} />
+          </div>
 
-        <form onSubmit={handleRegister} className="mt-6 space-y-5">
-          {/* Full Name */}
+          <h1 className="text-2xl font-semibold text-slate-800">
+            Create your account
+          </h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Start managing your work with FocusFlow
+          </p>
+        </div>
+
+        {/* Form */}
+        <form onSubmit={handleRegister} className="space-y-5">
+          {/* Name */}
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Full Name
+              Full name
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Your Name"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="Your name"
+              className="
+                w-full px-4 py-2.5 rounded-lg
+                border border-slate-300
+                focus:outline-none
+                focus:ring-2 focus:ring-teal-500
+                transition
+              "
             />
           </div>
 
-          {/* email */}
+          {/* Email */}
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Email
+              Email address
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="youremail@example.com"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="you@example.com"
+              className="
+                w-full px-4 py-2.5 rounded-lg
+                border border-slate-300
+                focus:outline-none
+                focus:ring-2 focus:ring-teal-500
+                transition
+              "
             />
           </div>
 
-          {/* password */}
-          <div className="relative">
+          {/* Password */}
+          <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
               Password
             </label>
-            <input
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={showPassword ? "Enter Password" : "••••••••"}
-              className="w-full px-4 py-2 pr-10 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="cursor-pointer absolute right-3 top-1/2 translate-y-0.5 text-slate-500 hover:text-indigo-600"
-            >
-              {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
-            </button>
+
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="
+                  w-full px-4 py-2.5 pr-11 rounded-lg
+                  border border-slate-300
+                  focus:outline-none
+                  focus:ring-2 focus:ring-teal-500
+                  transition
+                "
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-teal-600 transition"
+              >
+                {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+              </button>
+            </div>
           </div>
 
-          {/* confirm password */}
-          <div className="relative">
+          {/* Confirm Password */}
+          <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Confirm Password
+              Confirm password
             </label>
-            <input
-              type={showPassword ? "text" : "password"}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              placeholder={showPassword ? "Confirm Password" : "••••••••"}
-              className="w-full px-4 py-2 pr-10 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="cursor-pointer absolute right-3 top-1/2 translate-y-0.5 text-slate-500 hover:text-indigo-600"
-            >
-              {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
-            </button>
+
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="••••••••"
+                className="
+                  w-full px-4 py-2.5 pr-11 rounded-lg
+                  border border-slate-300
+                  focus:outline-none
+                  focus:ring-2 focus:ring-teal-500
+                  transition
+                "
+              />
+
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-teal-600 transition"
+              >
+                {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+              </button>
+            </div>
           </div>
 
-          <Button
-            text="Register"
+          {/* Submit */}
+          <button
             type="submit"
-            loadingText="Registering..."
-            loading={loading}
-          />
+            disabled={loading}
+            className="
+              w-full mt-4
+              py-2.5 rounded-xl
+              bg-teal-600 text-white
+              font-semibold
+              shadow-lg shadow-teal-500/30
+              hover:bg-teal-700
+              hover:-translate-y-0.5
+              transition-all duration-300
+              disabled:opacity-60
+              disabled:cursor-not-allowed
+            "
+          >
+            {loading ? "Creating account..." : "Create account"}
+          </button>
         </form>
 
+        {/* Footer */}
         <p className="text-center text-sm text-slate-600 mt-6">
           Already have an account?{" "}
           <a
             href="/login"
-            className="text-indigo-600 hover:underline cursor-pointer"
+            className="text-teal-600 font-medium hover:underline"
           >
             Login
           </a>

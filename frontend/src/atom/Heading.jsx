@@ -2,23 +2,43 @@ const Heading = ({
   icon: Icon,
   title,
   subtitle,
-  iconBg = "bg-indigo-100",
-  iconColor = "text-indigo-600",
+  accent = "indigo",
 }) => {
+  const accentMap = {
+    indigo: "bg-indigo-600",
+    green: "bg-green-600",
+    yellow: "bg-yellow-500",
+    red: "bg-red-600",
+    slate: "bg-slate-700",
+  };
+
   return (
-    <div className="flex items-center gap-3 mb-6 cursor-default">
-      <div
-        className={`w-10 h-10 md:w-14 md:h-14  rounded-xl shadow-inner ${iconBg} flex items-center justify-center`}
-      >
-        {Icon && <Icon className={iconColor} />}
+    <div className="flex items-start gap-4 mb-8">
+      {/* Accent Bar */}
+      <div className="flex flex-col items-center">
+        <span
+          className={`w-1.5 h-10 rounded-full ${accentMap[accent]}`}
+        />
+        
       </div>
 
+      {/* Text */}
       <div>
-        <h2 className="text-xl md:text-2xl font-semibold text-slate-800">
+        <div className="flex items-center gap-1">
+        {Icon && (
+          <div className=" flex h-8 w-8 items-center justify-center rounded-md bg-slate-100 text-slate-600">
+            <Icon size={16} />
+          </div>
+        )}
+        <h2 className="text-xl md:text-2xl font-semibold text-slate-900 leading-tight">
           {title}
         </h2>
+        </div>
+
         {subtitle && (
-          <p className="text-xs md:text-sm text-slate-500">{subtitle}</p>
+          <p className="mt-1 max-w-xl text-sm text-slate-500 leading-relaxed">
+            {subtitle}
+          </p>
         )}
       </div>
     </div>

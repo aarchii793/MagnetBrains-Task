@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "license": "ISC",
-  "author": "Kshitij Singh",
+  "author": "Aarchi Prajapati",
   "type": "module",
   "main": "app.js",
   "scripts": {
@@ -18,6 +18,7 @@
     "env": "^0.0.2",
     "express": "^5.2.1",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.0.2"
+    "mongoose": "^9.0.2",
+    "nodemon": "^3.1.11"
   }
 }

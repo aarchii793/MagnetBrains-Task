@@ -7,7 +7,7 @@ import {
   AlertCircle,
   Plus,
   LogOut,
-  CheckSquare,
+  Layers,
   Menu,
   X,
 } from "lucide-react";
@@ -22,32 +22,35 @@ const Sidebar = () => {
     { label: "Completed", path: "/tasks/completed", icon: CheckCircle2 },
     { label: "Pending", path: "/tasks/pending", icon: Clock },
     { label: "In Progress", path: "/tasks/incomplete", icon: AlertCircle },
-    { label: "Create Task", path: "/create-task", icon: Plus },
   ];
 
   const isActive = (path) =>
     location.pathname === path
-      ? "bg-indigo-50 text-indigo-600 font-medium border-l-4 border-indigo-600"
+      ? "bg-teal-600 text-white shadow-sm"
       : "text-slate-600 hover:bg-slate-100";
 
   return (
     <>
-      {/* mobile top */}
-      <div className="cursor-default w-full md:hidden flex justify-between items-center gap-3 px-4 py-3 bg-white border-b border-slate-200">
+      {/* Mobile Top Bar */}
+      <header className="md:hidden flex items-center justify-between px-4 py-3 border-b bg-white/80 backdrop-blur">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-indigo-100 flex shadow-inner items-center justify-center">
-            <CheckSquare size={18} className="text-indigo-600" />
+          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-teal-600 to-teal-500 flex items-center justify-center text-white shadow">
+            <Layers size={18} />
           </div>
-          <h1 className="text-lg font-semibold text-slate-900 cursor-default">Task Manager</h1>
+          <span className="font-semibold text-slate-900 tracking-tight">
+            FocusFlow
+          </span>
         </div>
+
         <button
           onClick={() => setOpen(true)}
-          className="p-2 rounded-lg hover:bg-slate-100 transition"
+          className="p-2 rounded-md hover:bg-slate-100 transition"
         >
           <Menu size={22} />
         </button>
-      </div>
+      </header>
 
+      {/* Overlay */}
       {open && (
         <div
           onClick={() => setOpen(false)}
@@ -55,63 +58,98 @@ const Sidebar = () => {
         />
       )}
 
+      {/* Sidebar */}
       <aside
-        className={`fixed  top-0 left-0 h-screen w-76 md:w-60 bg-white border-r border-slate-200 z-50 transform transition-transform duration-300 flex flex-col justify-between ${
-          open ? "translate-x-0" : "-translate-x-full"
-        }
-        md:translate-x-0`}
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200
+        transform transition-transform duration-300
+        ${open ? "translate-x-0" : "-translate-x-full"} md:translate-x-0`}
       >
-        <div className="">
-          <div className="px-5 py-4 flex items-center justify-between border-b border-slate-200">
-            <div className="flex items-center gap-3">
-              <div className="p-2.5 md:p-2.5 rounded-xl shadow-inner bg-indigo-100 flex items-center justify-center">
-                <CheckSquare size={22} className="text-indigo-600" />
-              </div>
-              <h1 className="text-md md:text-lg font-semibold text-slate-900">
-                Task Manager
-              </h1>
+        <div className="flex h-full flex-col">
+          {/* Brand */}
+          <div className="flex items-center gap-4 px-6 py-5 border-b border-slate-200">
+            <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-teal-600 to-teal-500 text-white flex items-center justify-center shadow">
+              <Layers size={22} />
             </div>
 
-            {/* close btn mobile */}
+            <div>
+              <p className="text-sm font-semibold text-slate-900 leading-tight">
+                FocusFlow
+              </p>
+              <p className="text-xs text-slate-500">
+                Work with clarity
+              </p>
+            </div>
+
             <button
               onClick={() => setOpen(false)}
-              className="md:hidden p-2 rounded-lg hover:bg-slate-100"
+              className="ml-auto md:hidden p-2 rounded-md hover:bg-slate-100 transition"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
           </div>
 
-          <nav className="flex-1 px-2 py-3 space-y-2">
+          {/* Navigation */}
+          <nav className="flex-1 px-4 py-6 space-y-1">
             {navItems.map(({ label, path, icon: Icon }) => (
-              <div
+              <button
                 key={path}
                 onClick={() => {
                   navigate(path);
                   setOpen(false);
                 }}
-                className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm cursor-pointer transition-all ${isActive(
-                  path
-                )}`}
+                className={`
+                  flex w-full items-center gap-3
+                  rounded-lg px-4 py-2.5
+                  text-sm font-medium
+                  transition-all
+                  ${isActive(path)}
+                `}
               >
                 <Icon size={18} />
                 {label}
-              </div>
+              </button>
             ))}
-          </nav>
-        </div>
 
-        {/* log out */}
-        <div className="px-3 py-3 border-t border-slate-200">
-          <div
-            onClick={() => {
-              localStorage.removeItem("todotoken");
-              window.location.replace("/");
-              setOpen(false);
-            }}
-            className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-red-600 hover:bg-red-100 cursor-pointer transition"
-          >
-            <LogOut size={18} />
-            Logout
+            {/* Create Task */}
+            <button
+              onClick={() => {
+                navigate("/create-task");
+                setOpen(false);
+              }}
+              className="
+                mt-6 flex w-full items-center gap-3
+                rounded-lg
+                border border-teal-200
+                bg-teal-50
+                px-4 py-2.5
+                text-sm font-medium text-teal-700
+                hover:bg-teal-100
+                transition
+              "
+            >
+              <Plus size={18} />
+              Create Task
+            </button>
+          </nav>
+
+          {/* Logout */}
+          <div className="px-4 py-4 border-t border-slate-200">
+            <button
+              onClick={() => {
+                localStorage.removeItem("todotoken");
+                window.location.replace("/");
+              }}
+              className="
+                flex w-full items-center gap-3
+                rounded-lg px-4 py-2.5
+                text-sm font-medium text-red-600
+                hover:bg-red-50
+                transition
+              "
+            >
+              <LogOut size={18} />
+              Logout
+            </button>
           </div>
         </div>
       </aside>

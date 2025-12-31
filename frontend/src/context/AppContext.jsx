@@ -42,25 +42,10 @@ const AppContextProvider = ({ children }) => {
     }
   };
 
-  const [stats, setStats] = useState({
-    total: 0,
-    pending: 0,
-    "in-progress": 0,
-    completed: 0,
-  });
+  
 
-  // fetch task stats
-  const fetchTaskStats = async () => {
-    try {
-      const res = await axios.get(
-        `${import.meta.env.VITE_BACKEND_URL}/task/task-stat`,
-        getAuthHeader()
-      );
-      setStats(res.data.stats);
-    } catch (error) {
-      console.error("Failed to fetch task stats", error);
-    }
-  };
+  
+  
 
   const value = {
     tasks,
@@ -70,9 +55,8 @@ const AppContextProvider = ({ children }) => {
     fetchRecentTasks,
     recentTasks,
     setRecentTasks,
-    fetchTaskStats,
-    stats,
-    setStats,
+    
+    
   };
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

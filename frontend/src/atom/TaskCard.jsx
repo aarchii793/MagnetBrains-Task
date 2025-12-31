@@ -7,11 +7,11 @@ import {
   Pencil,
   Calendar,
   Trash2,
-  Expand,
+  Eye,
 } from "lucide-react";
+import { useState } from "react";
 import DeleteDialog from "../component/Dialog/DeleteDialog";
 import CompleteViewDialog from "../component/Dialog/CompleteViewDialog";
-import {  useState } from "react";
 import IconButton from "./IconButton";
 
 const TaskCard = ({
@@ -26,39 +26,43 @@ const TaskCard = ({
   const [openDelete, setOpenDelete] = useState(false);
   const [openView, setOpenView] = useState(false);
 
+  /* ===== Theme Maps ===== */
   const priorityMap = {
     high: {
-      icon: <Flame size={18} />,
-      accent: "border-l-red-500",
-      iconBg: "bg-red-100 text-red-600",
-      badge: "bg-red-50 text-red-700",
+      icon: Flame,
+      color: "text-rose-600",
+      dot: "bg-rose-500",
+      pill: "bg-rose-50 text-rose-700",
     },
     medium: {
-      icon: <Zap size={18} />,
-      accent: "border-l-yellow-500",
-      iconBg: "bg-yellow-100 text-yellow-600",
-      badge: "bg-yellow-50 text-yellow-700",
+      icon: Zap,
+      color: "text-teal-600",
+      dot: "bg-teal-500",
+      pill: "bg-teal-50 text-teal-700",
     },
     low: {
-      icon: <Leaf size={18} />,
-      accent: "border-l-green-500",
-      iconBg: "bg-green-100 text-green-600",
-      badge: "bg-green-50 text-green-700",
+      icon: Leaf,
+      color: "text-emerald-600",
+      dot: "bg-emerald-500",
+      pill: "bg-emerald-50 text-emerald-700",
     },
   };
 
   const statusMap = {
     completed: {
-      icon: <CheckCircle2 size={16} />,
-      style: "bg-green-100 text-green-700",
+      icon: CheckCircle2,
+      label: "Completed",
+      pill: "bg-emerald-50 text-emerald-700 border-emerald-200",
     },
     pending: {
-      icon: <Hourglass size={16} />,
-      style: "bg-orange-100 text-orange-700",
+      icon: Hourglass,
+      label: "Pending",
+      pill: "bg-slate-100 text-slate-700 border-slate-300",
     },
     "in-progress": {
-      icon: <Hourglass size={16} />,
-      style: "bg-blue-100 text-blue-700",
+      icon: Hourglass,
+      label: "In Progress",
+      pill: "bg-teal-50 text-teal-700 border-teal-200",
     },
   };
 
@@ -67,72 +71,97 @@ const TaskCard = ({
 
   return (
     <>
+      {/* Card */}
       <div
-        className={`group relative flex flex-col justify-between bg-white border border-slate-200/80 border-l-4 ${p.accent} rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all duration-200 ease-out hover:-translate-y-1`}
+        className="
+          group relative
+          rounded-2xl
+          border border-slate-200
+          bg-white
+          px-5 py-4
+          shadow-sm
+          transition-all duration-300
+          hover:shadow-md
+          hover:-translate-y-0.5
+        "
       >
-        {/* Action Buttons */}
-        <div className=" absolute top-3 right-3 flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition">
-          <IconButton
-            icon={Expand}
-            label="View"
-            onClick={() => setOpenView(true)}
-            variant="secondary"
-          />
+        {/* ===== Header ===== */}
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            {/* Priority dot */}
+            <span
+              className={`mt-1 h-2.5 w-2.5 rounded-full ${p.dot}`}
+              title={`${priority} priority`}
+            />
 
-          <IconButton
-            icon={Pencil}
-            to={`/edit-task/${_id}`}
-            label="Edit"
-            onClick={onEdit}
-            variant="primary"
-          />
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900 leading-snug">
+                {title}
+              </h3>
 
-          <IconButton
-            icon={Trash2}
-            label="Delete"
-            onClick={() => setOpenDelete(true)}
-            variant="danger"
-          />
-        </div>
-
-        <div className="mt-8 md:mt-0">
-          <div className="flex gap-2 mb-3 items-center">
-            <div
-              className={`w-10 h-10 p-2 rounded-xl flex items-center justify-center shadow-inner ${p.iconBg}`}
-            >
-              {p.icon}
+              <p className="mt-1 max-w-lg text-sm text-slate-500 line-clamp-2">
+                {description?.trim() || "No description provided for this task."}
+              </p>
             </div>
-
-            <h3 className="font-semibold text-slate-800 ">{title}</h3>
           </div>
 
-          <p className="text-sm text-slate-500 leading-relaxed line-clamp-2">
-            {description?.trim() || "No overview available for this task."}
-          </p>
+          {/* Status */}
+          <span
+            className={`
+              inline-flex items-center gap-1.5
+              rounded-full border
+              px-3 py-1
+              text-xs font-medium
+              ${s.pill}
+            `}
+          >
+            <s.icon size={12} />
+            {s.label}
+          </span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-2 mt-5">
-          <div
-            className={`capitalize px-3 py-1 inline-flex items-center gap-2 rounded-full text-xs font-semibold ${p.badge}`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-current"></span>
-            {priority} priority
+        {/* ===== Footer / Meta ===== */}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4 text-xs text-slate-500">
+            {/* Due date */}
+            <span className="inline-flex items-center gap-1">
+              <Calendar size={14} />
+              {new Date(dueDate).toLocaleDateString()}
+            </span>
+
+            {/* Priority */}
+            <span className={`inline-flex items-center gap-1 ${p.color}`}>
+              <p.icon size={14} />
+              {priority}
+            </span>
           </div>
 
-          <div className="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
-            <Calendar size={14} />
-            {new Date(dueDate).toLocaleDateString()}
+          {/* Actions */}
+          <div className="flex gap-2 opacity-90 group-hover:opacity-100 transition">
+            <IconButton
+              icon={Eye}
+              label="View"
+              variant="ghost"
+              onClick={() => setOpenView(true)}
+            />
+            <IconButton
+              icon={Pencil}
+              label="Edit"
+              variant="secondary"
+              to={`/edit-task/${_id}`}
+              onClick={onEdit}
+            />
+            <IconButton
+              icon={Trash2}
+              label="Delete"
+              variant="danger"
+              onClick={() => setOpenDelete(true)}
+            />
           </div>
-
-          <span
-            className={`capitalize flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold ${s.style}`}
-          >
-            {s.icon}
-            {status}
-          </span>
         </div>
       </div>
 
+      {/* Dialogs */}
       <DeleteDialog
         open={openDelete}
         onClose={() => setOpenDelete(false)}

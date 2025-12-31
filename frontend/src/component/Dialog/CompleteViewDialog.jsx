@@ -10,18 +10,9 @@ import {
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
-import Heading from "../../atom/Heading";
-import Button from "../../atom/Button";
 import DeleteDialog from "../Dialog/DeleteDialog";
-import IconButton from "../../atom/IconButton";
 
-const CompleteViewDialog = ({
-  open,
-  onClose,
-  task,
-  onDelete,
-  deleting = false,
-}) => {
+const CompleteViewDialog = ({ open, onClose, task }) => {
   const [openDelete, setOpenDelete] = useState(false);
 
   if (!open || !task) return null;
@@ -29,134 +20,132 @@ const CompleteViewDialog = ({
   const priorityMap = {
     high: {
       icon: Flame,
-      badge: "bg-red-50 text-red-700",
-      iconBg: "bg-red-100",
-      iconColor: "text-red-600",
+      pill: "bg-teal-50 text-teal-700 border border-teal-100",
     },
     medium: {
       icon: Zap,
-      badge: "bg-yellow-50 text-yellow-700",
-      iconBg: "bg-yellow-100",
-      iconColor: "text-yellow-600",
+      pill: "bg-slate-100 text-slate-700 border border-slate-200",
     },
     low: {
       icon: Leaf,
-      badge: "bg-green-50 text-green-700",
-      iconBg: "bg-green-100",
-      iconColor: "text-green-600",
+      pill: "bg-emerald-50 text-emerald-700 border border-emerald-100",
     },
   };
 
   const statusMap = {
     completed: {
       icon: CheckCircle2,
-      badge: "bg-green-50 text-green-700",
+      pill: "bg-emerald-50 text-emerald-700 border border-emerald-100",
     },
     pending: {
       icon: Hourglass,
-      badge: "bg-orange-50 text-orange-700",
+      pill: "bg-slate-100 text-slate-700 border border-slate-200",
     },
     "in-progress": {
       icon: Hourglass,
-      badge: "bg-blue-50 text-blue-700",
+      pill: "bg-teal-50 text-teal-700 border border-teal-100",
     },
   };
 
-  const p = priorityMap[task?.priority] || priorityMap.medium;
-  const s = statusMap[task?.status] || statusMap.pending;
+  const p = priorityMap[task.priority] || priorityMap.medium;
+  const s = statusMap[task.status] || statusMap.pending;
 
   return (
     <>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-        <div className="relative  w-full max-w-[95%] md:max-w-2xl rounded-2xl bg-white shadow-xl  ">
-          <div className="border-b border-gray-200 px-6 pt-6">
-            <div className="cursor-pointer absolute top-4 right-4">
-              <IconButton
-                icon={X}
-                label="Close"
-                onClick={onClose}
-                variant="secondary"
-              />
-            </div>
+      {/* Overlay */}
+      <div className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm" />
 
-            {/* Heading */}
-            <Heading
-              icon={p.icon}
-              title="Task Details"
-              subtitle="Complete overview of your task"
-              iconBg={p.iconBg}
-              iconColor={p.iconColor}
-            />
-          </div>
-          {/* Title */}
-          <div className="p-3 md:p-6 cursor-default">
-            <h3 className="text-lg md:text-xl font-medium text-slate-800 mb-4">
+      {/* Modal */}
+      <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+        <div className="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl border border-slate-200">
+
+          {/* Close */}
+          <button
+            onClick={onClose}
+            className="absolute right-4 top-4 rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition"
+          >
+            <X size={18} />
+          </button>
+
+          {/* Header */}
+          <div className="px-6 pt-8 pb-5 border-b border-slate-200">
+            <h2 className="text-xl md:text-2xl font-semibold text-slate-900 leading-snug">
               {task.title}
-            </h3>
+            </h2>
 
-            {/* Description */}
-            <div className="mb-2 md:mb-6 rounded-xl bg-slate-50 p-2 md:p-4 max-h-60 md:max-h-80 overflow-y-auto border border-slate-200 scrollbar-thin scrollbar-thumb-slate-300 scrollbar-track-transparent">
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {task.description?.trim() ||
-                  "No description provided for this task."}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap gap-2 md:gap-4 mb-0 md:mb-6">
-              <div
-                className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs capitalize font-medium ${p.badge}`}
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-medium ${p.pill}`}
               >
-                <p.icon size={16} />
-                {task.priority} Priority
-              </div>
+                <p.icon size={14} />
+                {task.priority}
+              </span>
 
-              <div
-                className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs capitalize font-medium ${s.badge}`}
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-medium ${s.pill}`}
               >
-                <s.icon size={16} />
+                <s.icon size={14} />
                 {task.status}
-              </div>
+              </span>
 
-              <div className="flex items-center gap-2 rounded-full px-4 py-2 bg-slate-100 text-slate-700 text-xs capitalize">
-                <Calendar size={16} />
-                Due:{" "}
-                {task.dueDate
-                  ? new Date(task.dueDate).toLocaleDateString()
-                  : "No due date"}
-              </div>
+              <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-slate-600">
+                <Calendar size={14} />
+                {new Date(task.dueDate).toLocaleDateString()}
+              </span>
             </div>
           </div>
 
-          {/* Actions */}
-          <div className="flex justify-end gap-3 px-6 py-4 border-t  border-gray-200">
-            <div className="w-40">
-              <Button
-                text="Edit"
-                variant="secondary"
-                to={`/edit-task/${task._id}`}
-                className="w-auto"
-              />
+          {/* Content */}
+          <div className="px-6 py-6">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700 leading-relaxed max-h-72 overflow-y-auto">
+              {task.description?.trim() ||
+                "No description provided for this task."}
             </div>
+          </div>
 
-            <div className="w-40">
-              <Button
-                text="Delete"
-                variant="danger"
-                onClick={() => setOpenDelete(true)}
-                className="w-auto"
-                // icon={Trash2}
-              />
-            </div>
+          {/* Footer */}
+          <div className="flex justify-end gap-3 px-6 py-5 border-t border-slate-200 bg-slate-50 rounded-b-3xl">
+            {/* Edit */}
+            <a
+              href={`/edit-task/${task._id}`}
+              className="
+                inline-flex items-center gap-2
+                rounded-xl border border-slate-300 bg-white
+                px-4 py-2.5
+                text-sm font-medium text-slate-700
+                hover:bg-slate-100 transition
+              "
+            >
+              <Pencil size={16} />
+              Edit
+            </a>
+
+            {/* Delete */}
+            <button
+              onClick={() => setOpenDelete(true)}
+              className="
+                inline-flex items-center gap-2
+                rounded-xl
+                bg-gradient-to-br from-teal-600 to-teal-500
+                px-4 py-2.5
+                text-sm font-medium text-white
+                shadow-md shadow-teal-500/30
+                hover:from-teal-700 hover:to-teal-600
+                transition
+              "
+            >
+              <Trash2 size={16} />
+              Delete
+            </button>
           </div>
         </div>
       </div>
 
-      {/* Delete Confirmation Dialog */}
+      {/* Delete Confirmation */}
       <DeleteDialog
         open={openDelete}
         onClose={() => setOpenDelete(false)}
-        onConfirm={() => onDelete(task._id)}
-        loading={deleting}
+        taskId={task._id}
       />
     </>
   );

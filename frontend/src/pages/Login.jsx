@@ -1,14 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
-import Button from "../atom/Button";
-import { Eye, EyeOff } from "lucide-react";
-import Lottie from "lottie-react";
-import LoginAnimation from "../assets/Animation - 1745614311534.json";
+import { Eye, EyeOff, Layers } from "lucide-react";
 import toast from "react-hot-toast";
 
 const Login = () => {
   useEffect(() => {
-    document.title = "Login | TaskManager";
+    document.title = "Login | FocusFlow";
   }, []);
 
   const [showPassword, setShowPassword] = useState(false);
@@ -29,95 +26,124 @@ const Login = () => {
 
       const res = await axios.post(
         `${import.meta.env.VITE_BACKEND_URL}/auth/login`,
-        {
-          email,
-          password,
-        }
+        { email, password }
       );
-      toast.success("Login successful 🎉");
+
+      toast.success("Welcome back 👋");
       localStorage.setItem("todotoken", res.data.todotoken);
       window.location.replace("/dashboard");
     } catch (err) {
       toast.error(err.response?.data?.message || "Login failed");
-     
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100 px-4 gap-10">
-      <div className="hidden md:flex justify-center h-min md:h-full">
-        <Lottie animationData={LoginAnimation} loop className="w-full h-fit" />
-      </div>
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 via-white to-teal-50 px-4">
+      {/* Background Glow */}
+      <div className="absolute w-[600px] h-[600px] bg-teal-400/20 rounded-full blur-[200px]" />
 
-      <div className="w-full max-w-md bg-white/70 rounded-xl shadow-lg p-8">
-        <h1 className="text-xl md:text-2xl font-semibold md:font-bold text-slate-800 text-center">
-          Welcome Back 👋
-        </h1>
-        <p className="text-sm text-slate-500 text-center mt-1">
-          Login to manage your tasks
-        </p>
+      <div className="relative w-full max-w-md rounded-2xl bg-white/80 backdrop-blur border border-slate-200 shadow-xl px-8 py-10">
+        {/* Brand */}
+        <div className="flex flex-col items-center mb-6">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-teal-600 to-teal-500 text-white flex items-center justify-center shadow-md mb-3">
+            <Layers size={22} />
+          </div>
+          <h1 className="text-2xl font-semibold text-slate-800">
+            Welcome back
+          </h1>
+          <p className="text-sm text-slate-500 mt-1">
+            Login to continue to FocusFlow
+          </p>
+        </div>
 
-        <form onSubmit={handleLogin} className="mt-6 space-y-5">
-          {/* email */}
+        {/* Form */}
+        <form onSubmit={handleLogin} className="space-y-5">
+          {/* Email */}
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
-              Email
+              Email address
             </label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="youremail@example.com"
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              placeholder="you@example.com"
+              className="
+                w-full px-4 py-2.5 rounded-lg
+                border border-slate-300
+                bg-white
+                focus:outline-none
+                focus:ring-2 focus:ring-teal-500
+                transition
+              "
             />
           </div>
 
-          {/* password */}
-          <div className="relative">
+          {/* Password */}
+          <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">
               Password
             </label>
 
-            <input
-              type={showPassword ? "text" : "password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={showPassword ? "Enter Password" : "••••••••"}
-              className="w-full px-4 py-2 pr-10 border border-slate-300 rounded-lg 
-              focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="
+                  w-full px-4 py-2.5 pr-11 rounded-lg
+                  border border-slate-300
+                  bg-white
+                  focus:outline-none
+                  focus:ring-2 focus:ring-teal-500
+                  transition
+                "
+              />
 
-            <button
-              type="button"
-              onClick={() => setShowPassword(!showPassword)}
-              className="cursor-pointer absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-indigo-600"
-            >
-              {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
-            </button>
-
-            <div className="text-right text-indigo-600 hover:underline cursor-pointer text-sm mt-1">
-              Forgot password?
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-teal-600 transition"
+              >
+                {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+              </button>
             </div>
+
+            
           </div>
 
-      
-          <Button
-            text="Login"
+          {/* Submit Button */}
+          <button
             type="submit"
-            loadingText="Logging in..."
-            loading={loading}
-          />
+            disabled={loading}
+            className="
+              w-full mt-4
+              py-2.5 rounded-xl
+              bg-teal-600 text-white
+              font-semibold
+              shadow-lg shadow-teal-500/30
+              hover:bg-teal-700
+              hover:-translate-y-0.5
+              transition-all duration-300
+              disabled:opacity-60
+              disabled:cursor-not-allowed
+            "
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
         </form>
 
+        {/* Footer */}
         <p className="text-center text-sm text-slate-600 mt-6">
           Don’t have an account?{" "}
           <a
             href="/register"
-            className="text-indigo-600 hover:underline cursor-pointer"
+            className="text-teal-600 font-medium hover:underline"
           >
-            Register
+            Create one
           </a>
         </p>
       </div>

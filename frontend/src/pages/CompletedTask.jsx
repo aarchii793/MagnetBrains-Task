@@ -7,36 +7,51 @@ import { AppContext } from "../context/AppContext";
 import SideComponentWrapper from "../component/SideComponentWrapper";
 
 const CompletedTask = () => {
-  const { tasks, loading, error, fetchTasks } = useContext(AppContext);
+  const { tasks, loading, fetchTasks } = useContext(AppContext);
 
-
-  useEffect(() => { document.title = "Completed Tasks | TaskManager";
+  useEffect(() => {
+    document.title = "Completed Tasks | FocusFlow";
     fetchTasks({ status: "completed" });
   }, []);
 
   return (
-    <>
-      <div className="flex flex-col md:flex-row min-h-screen bg-slate-100 md:justify-end">
-        <Sidebar />
+    <div className="flex min-h-screen bg-slate-100 justify-end">
+      {/* Sidebar */}
+      <Sidebar />
 
-        <SideComponentWrapper>
-          <div className="">
-            <div className="mb-10">
-              <Heading
-                icon={CheckCircle2}
-                title="Completed Tasks"
-                subtitle="Tasks you’ve successfully finished"
-                iconBg="bg-green-100"
-                iconColor="text-green-600"
-              />
+      {/* Main Content */}
+      <SideComponentWrapper>
+        <main className="space-y-10">
+          {/* Page Intro */}
+          <div className="flex items-center gap-3">
+            <div className="h-11 w-11 rounded-xl bg-gradient-to-br from-teal-600 to-teal-500 text-white flex items-center justify-center shadow">
+              <CheckCircle2 size={22} />
             </div>
 
+            <div>
+              <h1 className="text-xl md:text-2xl font-semibold text-slate-900">
+                Completed Tasks
+              </h1>
+              <p className="text-sm text-slate-500">
+                Tasks you’ve successfully finished
+              </p>
+            </div>
+          </div>
+
+          {/* Completed Tasks Section */}
+          <section>
+            
+
             {loading ? (
-              <p className="text-slate-500">Loading completed tasks...</p>
+              <p className="text-sm text-slate-500">
+                Loading completed tasks…
+              </p>
             ) : tasks.length === 0 ? (
-              <p className="text-slate-500">No completed tasks found.</p>
+              <div className="text-sm text-slate-500">
+                No completed tasks found.
+              </div>
             ) : (
-              <div className="grid grid-cols-1 lg:grid-cols-2  gap-4 mt-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 {tasks.map((task) => (
                   <TaskCard
                     key={task._id}
@@ -50,10 +65,10 @@ const CompletedTask = () => {
                 ))}
               </div>
             )}
-          </div>
-        </SideComponentWrapper>
-      </div>
-    </>
+          </section>
+        </main>
+      </SideComponentWrapper>
+    </div>
   );
 };
 
